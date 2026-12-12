@@ -1,0 +1,63 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash({{LINT_CMD}})",
+      "Bash({{TYPECHECK_CMD}})",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git status*)"
+    ],
+    "ask": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git add -A*)",
+      "Bash(git add --all*)",
+      "Bash(git add .)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.*.local)",
+      "Read(./.env.development)",
+      "Read(./.env.staging)",
+      "Read(./.env.production)"
+    ]
+  },
+  "enabledPlugins": {},
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit*)",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && { {{LINT_CMD}} && {{TYPECHECK_CMD}}; } >&2 || { echo 'Commit blocked: a pre-commit check failed (output above).' >&2; exit 2; }",
+            "timeout": 300,
+            "statusMessage": "Checks before commit"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/docs/HANDOFF.md\"; [ -f \"$f\" ] && { echo '--- docs/HANDOFF.md ---'; cat \"$f\"; } || true"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && h=$(git log -1 --format=%ct -- docs/HANDOFF.md 2>/dev/null); c=$(git log -1 --format=%ct 2>/dev/null); [ -n \"$h\" ] && [ -n \"$c\" ] && [ \"$c\" -gt \"$h\" ] && echo '{\"systemMessage\":\"Commits are newer than docs/HANDOFF.md: run /handoff before ending.\"}'; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

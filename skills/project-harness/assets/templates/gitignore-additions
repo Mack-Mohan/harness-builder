@@ -1,0 +1,10 @@
+# local env and secrets
+.env*
+!.env.example
+
+# Personal Claude Code settings and agent worktrees
+.claude/settings.local.json
+.claude/worktrees/
+
+# local logs, review diffs, personal data
+logs/

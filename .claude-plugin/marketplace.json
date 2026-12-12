@@ -1,0 +1,11 @@
+{
+  "name": "harness-builder",
+  "owner": { "name": "Mack-Mohan", "url": "https://github.com/Mack-Mohan" },
+  "plugins": [
+    {
+      "name": "harness-builder",
+      "source": "./",
+      "description": "Generate or audit a Claude Code agent harness for any project."
+    }
+  ]
+}

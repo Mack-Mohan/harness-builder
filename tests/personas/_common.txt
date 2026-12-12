@@ -1,0 +1,17 @@
+Use the project-harness skill from the harness-builder plugin (invoke it as harness-builder:project-harness). If another copy of a project-harness skill is installed, ignore it.
+
+Tool note: commands outside the allowlist are refused automatically; read skill files with the Read/Glob tools rather than shell loops.
+
+This is a NON-INTERACTIVE DEMO RUN of that skill on this repo. Follow the skill's steps exactly, with these changes:
+- You cannot ask questions. Wherever the skill says to ask (interview, design/brand round, recommendation table, plan approval), write down the question you would have asked, then answer it using the PERSONA below. Where the persona is silent, take the skill's recommended default and say so.
+- Treat the recommendation table and the plan as approved as shown.
+- Do not install anything (no npm/pip/uv install, no /plugin install, no claude mcp add). Dependencies are not installed, so lint/typecheck/test commands will fail: record that as "unverified", don't try to fix it.
+- Only write inside this repo. Never touch ~/.claude or any other folder. Do not commit, push or create branches.
+- Network: read-only verification only (npm view, gh api GET, reading the local plugin marketplace json).
+
+When done, your final message is a report in markdown with these sections:
+1. Questions asked and answers used (one line each).
+2. The recommendation table you produced, and what you left out.
+3. Files created (tree).
+4. check_harness.py output (final run).
+5. SKILL FRICTION: every place where the skill's instructions were unclear, contradictory, missing, wrong, or impossible to follow, with file and line/section, and a suggested fix. Be critical and specific; this is the main purpose of the run.

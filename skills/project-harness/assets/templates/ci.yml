@@ -1,0 +1,29 @@
+# Same checks as the pre-commit hook in .claude/settings.json, plus tests{{BUILD_CLAUSE}}.
+name: CI
+
+on:
+  push:
+    branches: [{{DEFAULT_BRANCH}}]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+{{SERVICES_BLOCK}}
+{{JOB_ENV}}
+    steps:
+      - uses: actions/checkout@{{CHECKOUT_REF}}
+{{SETUP_STEPS}}
+      - run: {{LINT_CMD}}
+      - run: {{TYPECHECK_CMD}}
+{{PRE_TEST_STEPS}}
+      - run: {{TEST_CMD}}
+{{EXTRA_CI_STEPS}}

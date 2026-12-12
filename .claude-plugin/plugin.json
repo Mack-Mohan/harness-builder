@@ -1,0 +1,10 @@
+{
+  "name": "harness-builder",
+  "version": "0.1.0",
+  "description": "Interviews you, then generates a small, enforced Claude Code harness for your project: CLAUDE.md, GOAL.md, subagents, hooks and permissions, handoff docs, CI and a checker. Also audits an existing harness.",
+  "author": { "name": "Mack-Mohan", "url": "https://github.com/Mack-Mohan" },
+  "homepage": "https://github.com/Mack-Mohan/harness-builder",
+  "repository": "https://github.com/Mack-Mohan/harness-builder",
+  "license": "MIT",
+  "keywords": ["harness", "claude-md", "subagents", "hooks", "scaffold", "audit"]
+}
