@@ -1,6 +1,10 @@
 {
   "name": "harness-builder",
-  "owner": { "name": "Mack-Mohan", "url": "https://github.com/Mack-Mohan" },
+  "description": "Claude Code plugin that sets up and audits a project's agent harness: recommends verified tools for web, mobile and API projects, then writes and checks CLAUDE.md, agents, hooks, permissions and CI.",
+  "owner": {
+    "name": "Mack-Mohan",
+    "url": "https://github.com/Mack-Mohan"
+  },
   "plugins": [
     {
       "name": "harness-builder",
